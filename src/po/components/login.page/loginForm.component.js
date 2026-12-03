@@ -11,14 +11,18 @@ class LoginFormComponent extends BaseComponent {
    */
   inputs(name) {
     const selectors = {
-      userName: '#user-name',
+      username: '#user-name',
       password: '#password',
     };
-    return this.rootEl.$(selectors[name]);
+    return this.rootEl.$(selectors[name.toLowerCase()]);
   }
 
   get loginBtn() {
     return this.rootEl.$('#login-button');
+  }
+
+  fillInputField(fieldName, value) {
+    return this.inputs(fieldName.toLowerCase()).setValue(value);
   }
 }
 

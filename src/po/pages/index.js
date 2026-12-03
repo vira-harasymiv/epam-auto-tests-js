@@ -5,6 +5,15 @@ const productsPage = require('./products.page');
 const overviewCheckoutPage = require('./overview-checkout.page');
 const completeCheckoutPage = require('./complete-checkout.page');
 
+const pages = {
+  login: loginPage,
+  cart: cartPage,
+  checkout: checkoutPage,
+  products: productsPage,
+  overview: overviewCheckoutPage,
+  complete: completeCheckoutPage,
+};
+
 module.exports = {
   loginPage,
   productsPage,
@@ -12,4 +21,5 @@ module.exports = {
   checkoutPage,
   overviewCheckoutPage,
   completeCheckoutPage,
+  pages,
 };

@@ -6,6 +6,10 @@ class BaseComponent {
   get rootEl() {
     return $(this.rootSelector);
   }
+
+  clickButton(name) {
+    return this[`${name.toLowerCase()}Btn`].click();
+  }
 }
 
 module.exports = BaseComponent;

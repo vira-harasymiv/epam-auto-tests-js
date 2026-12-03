@@ -13,12 +13,20 @@ class ProductsPage extends BasePage {
     this.productsList = new ProductsListComponent();
   }
 
-  async waitForLoaded() {
-    await expect(this.secondaryHeader.title).toHaveText('Products');
-  }
+  async sort(value) {
+    const options = {
+      'Price (low to high)': 'lohi',
+      'Price (high to low)': 'hilo',
+      'Name (A to Z)': 'az',
+      'Name (Z to A)': 'za',
+    };
+    const attribute = options[value];
+    if (!attribute) throw new Error(`Unknown sort option: ${value}`);
 
-  async sortBy(value) {
-    await this.secondaryHeader.sortDropdown.selectByAttribute('value', value);
+    await this.secondaryHeader.sortDropdown.selectByAttribute(
+      'value',
+      attribute,
+    );
   }
 
   async getPricesList() {
@@ -35,9 +43,7 @@ class ProductsPage extends BasePage {
   }
 
   async getProductNames() {
-    const names = await this.productsList.names.map(
-      async (name) => await name.getText(),
-    );
+    const names = await this.productsList.names.map((name) => name.getText());
     return names;
   }
 
