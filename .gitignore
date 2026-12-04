@@ -1,1 +1,7 @@
 node_modules
+coverage
+mochawesome-report
+allure-results
+artifacts
+allure-report
+.vscode
