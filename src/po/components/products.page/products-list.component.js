@@ -5,22 +5,17 @@ class ProductsListComponent extends BaseComponent {
     super('.inventory_list');
   }
 
-  get images() {
-    return this.rootEl.$$('div.inventory_item_img');
-  }
-
+  // Names of the products
   get names() {
-    return this.rootEl.$$('div.inventory_item_name ');
+    return this.rootEl.$$('div.inventory_item_name');
   }
 
-  get descriptions() {
-    return this.rootEl.$$('[data-test="inventory-item-description"]');
-  }
-
+  // Prices of the products
   get prices() {
     return this.rootEl.$$('[data-test="inventory-item-price"]');
   }
 
+  // "Add to cart" buttons of the products
   get addToCartBtns() {
     return this.rootEl.$$('[data-test^="add-to-cart"]');
   }

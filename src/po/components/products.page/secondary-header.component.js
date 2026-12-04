@@ -5,10 +5,7 @@ class SecondaryHeaderComponent extends BaseComponent {
     super('[data-test="secondary-header"]');
   }
 
-  get title() {
-    return this.rootEl.$('[data-test="title"]');
-  }
-
+  // Dropdown for sorting products
   get sortDropdown() {
     return this.rootEl.$('[data-test="product-sort-container"]');
   }

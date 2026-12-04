@@ -3,7 +3,6 @@ const {
   CheckOutListComponent,
   SummaryInfoComponent,
 } = require('../components');
-
 const BasePage = require('./base.page');
 
 class OverviewCheckoutPage extends BasePage {
@@ -14,17 +13,17 @@ class OverviewCheckoutPage extends BasePage {
     this.summaryInfo = new SummaryInfoComponent();
   }
 
-  async getCheckoutProducts() {
-    const names = await this.checkoutList.names.map(
-      async (name) => await name.getText(),
-    );
-    return names;
+  // Buttons of the overview page
+  get buttons() {
+    return this.summaryInfo.buttons;
   }
 
-  async clickFinish() {
-    await this.summaryInfo.buttons('finish').click();
+  // Gets names of the products on the overview page.
+  getCheckoutProducts() {
+    return this.checkoutList.names.map((name) => name.getText());
   }
 
+  // Gets the items total price
   async getTotalPrice() {
     const text = await this.summaryInfo.totalPrice.getText();
     return text.replace('Item total: $', '');

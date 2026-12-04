@@ -8,19 +8,16 @@ class CartPage extends BasePage {
     this.cartList = new CartListComponent();
   }
 
-  get checkoutBtn() {
-    return $('#checkout');
+  // Buttons of the cart page
+  get buttons() {
+    return {
+      checkout: $('#checkout'),
+    };
   }
 
-  async clickCheckout() {
-    await this.checkoutBtn.click();
-  }
-
-  async getCartItemNames() {
-    const names = await this.cartList.cartItemNames.map(
-      async (name) => await name.getText(),
-    );
-    return names;
+  // Gets names of the items in the cart.
+  getCartItemNames() {
+    return this.cartList.cartItemNames.map((name) => name.getText());
   }
 }
 

@@ -2,7 +2,6 @@ const {
   HeaderComponent,
   CheckoutContainerComponent,
 } = require('../components');
-
 const BasePage = require('./base.page');
 
 class CompleteCheckoutPage extends BasePage {

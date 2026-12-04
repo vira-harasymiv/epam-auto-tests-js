@@ -5,20 +5,19 @@ class HeaderComponent extends BaseComponent {
     super('//header');
   }
 
-  get burgerMenu() {
-    return this.rootEl.$('//*[@id="react-burger-menu-btn"]');
-  }
-
+  // Number of items shown near the cart icon
   get cartBadge() {
     return this.rootEl.$('//*[@data-test="shopping-cart-badge"]');
   }
 
+  // Cart icon link
   get cartLink() {
     return this.rootEl.$('//*[@data-test="shopping-cart-link"]');
   }
 
-  async openCart() {
-    await this.cartLink.click();
+  // Open the cart
+  openCart() {
+    return this.cartLink.click();
   }
 }
 

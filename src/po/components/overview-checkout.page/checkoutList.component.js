@@ -5,16 +5,9 @@ class CheckOutListComponent extends BaseComponent {
     super('[data-test="cart-list"]');
   }
 
+  // Names of the items on the overview page
   get names() {
     return this.rootEl.$$('[data-test="inventory-item-name"]');
-  }
-
-  get descriptions() {
-    return this.rootEl.$$('[data-test="inventory-item-desc"]');
-  }
-
-  get prices() {
-    return this.rootEl.$$('[data-test="inventory-item-price"]');
   }
 }
 

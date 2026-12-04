@@ -1,4 +1,5 @@
 @sorting
+@regression
 Feature: Users should be able to sort products by price and name
 
     Background:
@@ -9,8 +10,8 @@ Feature: Users should be able to sort products by price and name
         Then the products are sorted by "<option>"
 
         Examples:
-        | option              |
-        | Price (low to high) |
-        | Price (high to low) |
-        | Name (A to Z)       |
-        | Name (Z to A)       |
+            | option              |
+            | Price (low to high) |
+            | Price (high to low) |
+            | Name (A to Z)       |
+            | Name (Z to A)       |

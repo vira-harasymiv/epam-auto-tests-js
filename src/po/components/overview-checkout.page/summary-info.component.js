@@ -5,20 +5,17 @@ class SummaryInfoComponent extends BaseComponent {
     super('.summary_info');
   }
 
+  // Items total label
   get totalPrice() {
     return this.rootEl.$('[data-test="subtotal-label"]');
   }
 
-  /**
-   * @param {'cancel' | 'finish'} name
-   * @returns return button locator
-   */
-  buttons(name) {
-    const selectors = {
-      cancel: '#cancel',
-      finish: '#finish',
+  // Buttons of the overview page
+  get buttons() {
+    return {
+      cancel: this.rootEl.$('#cancel'),
+      finish: this.rootEl.$('#finish'),
     };
-    return this.rootEl.$(selectors[name.toLowerCase()]);
   }
 }
 

@@ -5,7 +5,9 @@
   "private": true,
   "scripts": {
     "test": "wdio run ./src/config/wdio.conf.js",
-    "allure": "allure generate allure-results --clean --single-file -o allure-report"
+    "allure": "allure generate allure-results --clean --single-file -o allure-report",
+    "smoke": "npx wdio run ./wdio.conf.js --cucumberOpts.tags='@smoke'",
+    "regression": "npx wdio run ./wdio.conf.js --cucumberOpts.tags='@smoke'"
   },
   "keywords": [],
   "author": "Vira Harasymiv",

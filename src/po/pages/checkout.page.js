@@ -13,18 +13,21 @@ class CheckoutPage extends BasePage {
     this.checkoutForm = new CheckoutFormComponent();
   }
 
-  buttons(name) {
-    const selectors = {
-      continue: '#continue',
-      cancel: '#cancel',
+  // Buttons of the checkout page
+  get buttons() {
+    return {
+      continue: $('#continue'),
+      cancel: $('#cancel'),
     };
-    return $(selectors[name.toLowerCase()]);
   }
 
-  async clickContinue() {
-    await this.buttons('continue').click();
-  }
-
+  /**
+   * Fills in the checkout form.
+   * @param {string} firstName
+   * @param {string} lastName
+   * @param {string} zipCode
+   * @returns {Promise<void>}
+   */
   async fillCheckoutForm(firstName, lastName, zipCode) {
     await this.checkoutForm.inputs('firstName').setValue(firstName);
     await this.checkoutForm.inputs('lastName').setValue(lastName);

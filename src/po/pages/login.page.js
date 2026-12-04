@@ -6,6 +6,11 @@ class LoginPage extends BasePage {
     super('/');
     this.loginForm = new LoginFormComponent();
   }
+
+  // Buttons of the login page
+  get buttons() {
+    return this.loginForm.buttons;
+  }
 }
 
 module.exports = new LoginPage();

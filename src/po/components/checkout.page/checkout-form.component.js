@@ -6,8 +6,9 @@ class CheckoutFormComponent extends BaseComponent {
   }
 
   /**
-   * @param {'firstName | 'lastName' | 'zipCode'} name
-   * @returns input selector of the checkout form
+   * Finds an input of the checkout form.
+   * @param {'firstName' | 'lastName' | 'zipCode'} name - input name
+   * @returns {WebdriverIO.Element} input element
    */
   inputs(name) {
     const selectors = {
@@ -16,6 +17,11 @@ class CheckoutFormComponent extends BaseComponent {
       zipCode: '#postal-code',
     };
     return this.rootEl.$(selectors[name]);
+  }
+
+  // Validation error shown under the form
+  get errorText() {
+    return this.rootEl.$('[data-test="error"]');
   }
 }
 

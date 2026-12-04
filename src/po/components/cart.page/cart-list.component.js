@@ -5,16 +5,9 @@ class CartListComponent extends BaseComponent {
     super('.cart_list');
   }
 
+  // Names of the items in the cart
   get cartItemNames() {
     return this.rootEl.$$('[data-test="inventory-item-name"]');
-  }
-
-  get cartItemDescriptions() {
-    return this.rootEl.$$('[data-test="inventory-item-desc"]');
-  }
-
-  get cartItemPrices() {
-    return this.rootEl.$$('[data-test="inventory-item-price"]');
   }
 }
 
