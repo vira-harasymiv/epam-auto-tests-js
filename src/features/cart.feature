@@ -1,6 +1,6 @@
 @cart
 @regression
-Feature: The user should be able to put products to the cart
+Feature: Users should be able to put products to the cart
 
     Background:
         Given the user is logged in as "standard_user"

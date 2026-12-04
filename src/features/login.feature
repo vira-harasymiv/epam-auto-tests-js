@@ -1,6 +1,6 @@
 @login
 @regression
-Feature: Ability to login
+Feature: Users should be able to successfully login
 
     @smoke
     Scenario Outline: Users should be able to successfully logged in
