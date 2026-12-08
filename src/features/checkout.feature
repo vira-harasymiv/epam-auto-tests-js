@@ -25,7 +25,7 @@ Feature: Users should be able to successfully buy products
         And the cart should be empty
 
     @negative
-    Scenario Outline: the required fields should be filled in with "<first>", "<last>" and "<zip>" values
+    Scenario Outline: The "<error>" should be shown after filling the checkout form with "<first>", "<last>" and "<zip>" values
         Given the user is on the "Checkout" page
         When the user fills in the checkout form with "<first>", "<last>" and "<zip>"
         And the user clicks on the "Continue" button on the "Checkout" page
