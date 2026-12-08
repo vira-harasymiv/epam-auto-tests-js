@@ -5,7 +5,7 @@ Feature: Users should be able to sort products by price and name
     Background:
         Given the user is logged in as "standard_user"
 
-    Scenario Outline: Products should be sorted by the selected option
+    Scenario Outline: Products should be sorted by "<option>"
         When the user selects "<option>" option
         Then the products are sorted by "<option>"
 
